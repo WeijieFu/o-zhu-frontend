@@ -1,5 +1,5 @@
 {
-    "envId": "{{ozhu-7gwvfhm1b1fc8c1c}}",
+    "envId": "ozhu-7gwvfhm1b1fc8c1c",
     "version": "2.0",
     "$schema": "https://framework-1258016615.tcloudbaseapp.com/schema/latest.json",
     "functionRoot": "./functions",

@@ -341,13 +341,11 @@ const Navigation = ({ isProjectPage }) => {
           </span>
         </div>
 
-        <Link href="/contact">
-          <div className={styles["menu-item"]} onClick={handleContactClick}>
+        <Link href="/contact" className={styles["menu-item"]} onClick={handleContactClick}>
             <span className={styles["menu-item-title"]}>
               {state.currentLanguage == "cn" ? "联系" : "Contact"}
             </span>
-          </div>
-        </Link>
+          </Link>
       </div>
       {/* PROJECTS MENU */}
       <div
@@ -355,61 +353,43 @@ const Navigation = ({ isProjectPage }) => {
           state.isProjectsMenuOpen ? "" : styles["menu-wrapper-hidden"]
         } ${styles["menu-secondary"]}`}
       >
-        <Link href="/projects/all">
-          <div className={styles["menu-item"]} onClick={handleAllClick}>
+        <Link href="/projects/all" className={styles["menu-item"]} onClick={handleAllClick}>
             <span className={styles["menu-item-title"]}>
               {state.currentLanguage == "cn" ? "全部" : "All"}
             </span>
-          </div>
-        </Link>
-        <Link href="/projects/exhibition">
-          <div className={styles["menu-item"]} onClick={handleExhibitionClick}>
+          </Link>
+        <Link href="/projects/exhibition" className={styles["menu-item"]} onClick={handleExhibitionClick}>
             <span className={styles["menu-item-title"]}>
               {" "}
               {state.currentLanguage == "cn" ? "展览" : "Exhibition"}
             </span>
-          </div>
-        </Link>
+          </Link>
 
-        <Link href="/projects/interior">
-          <div className={styles["menu-item"]} onClick={handleInteriorClick}>
+        <Link href="/projects/interior" className={styles["menu-item"]} onClick={handleInteriorClick}>
             <span className={styles["menu-item-title"]}>
               {" "}
               {state.currentLanguage == "cn" ? "室内" : "Interior"}
             </span>
-          </div>
-        </Link>
+          </Link>
 
-        <Link href="/projects/architecture">
-          <div
-            className={styles["menu-item"]}
-            onClick={handleArchitectureClick}
-          >
+        <Link href="/projects/architecture" className={styles["menu-item"]} onClick={handleArchitectureClick}>
             <span className={styles["menu-item-title"]}>
               {state.currentLanguage == "cn" ? "建筑" : "Architecture"}
             </span>
-          </div>
-        </Link>
+          </Link>
 
-        <Link href="/projects/urban_design">
-          <div className={styles["menu-item"]} onClick={handleUrbanDesignClick}>
+        <Link href="/projects/urban_design" className={styles["menu-item"]} onClick={handleUrbanDesignClick}>
             <span className={styles["menu-item-title"]}>
               {state.currentLanguage == "cn" ? "城市规划" : "Urban Design"}
             </span>
-          </div>
-        </Link>
-        <Link href="/projects/research_publication">
-          <div
-            className={styles["menu-item"]}
-            onClick={handleResearchPublicationClick}
-          >
+          </Link>
+        <Link href="/projects/research_publication" className={styles["menu-item"]} onClick={handleResearchPublicationClick}>
             <span className={styles["menu-item-title"]}>
               {state.currentLanguage == "cn"
                 ? "学术研究 & 出版"
                 : "Research & Publication"}
             </span>
-          </div>
-        </Link>
+          </Link>
       </div>
       {/* ABOUT MENU */}
       <div
@@ -417,20 +397,16 @@ const Navigation = ({ isProjectPage }) => {
           state.isAboutMenuOpen ? "" : styles["menu-wrapper-hidden"]
         } ${styles["menu-secondary"]}`}
       >
-        <Link href="/about/studio">
-          <div className={styles["menu-item"]} onClick={handleStudioClick}>
+        <Link href="/about/studio" className={styles["menu-item"]} onClick={handleStudioClick}>
             <span className={styles["menu-item-title"]}>
               {state.currentLanguage == "cn" ? "工作室" : "Studio"}
             </span>
-          </div>
-        </Link>
-        <Link href="/about/team">
-          <div className={styles["menu-item"]} onClick={handleTeamClick}>
+          </Link>
+        <Link href="/about/team" className={styles["menu-item"]} onClick={handleTeamClick}>
             <span className={styles["menu-item-title"]}>
               {state.currentLanguage == "cn" ? "团队成员" : "Team"}
             </span>
-          </div>
-        </Link>
+          </Link>
       </div>
       {/* AP MENU */}
       <div
@@ -438,20 +414,16 @@ const Navigation = ({ isProjectPage }) => {
           state.isAPMenuOpen ? "" : styles["menu-wrapper-hidden"]
         } ${styles["menu-secondary"]}`}
       >
-        <Link href="/award">
-          <div className={styles["menu-item"]} onClick={handleAwardClick}>
+        <Link href="/award" className={styles["menu-item"]} onClick={handleAwardClick}>
             <span className={styles["menu-item-title"]}>
               {state.currentLanguage == "cn" ? "奖项 " : "Award"}
             </span>
-          </div>
-        </Link>
-        <Link href="/press">
-          <div className={styles["menu-item"]} onClick={handlePressClick}>
+          </Link>
+        <Link href="/press" className={styles["menu-item"]} onClick={handlePressClick}>
             <span className={styles["menu-item-title"]}>
               {state.currentLanguage == "cn" ? "媒体" : "Press"}
             </span>
-          </div>
-        </Link>
+          </Link>
       </div>
       {/* TEAM SORTING MENU */}
       <div

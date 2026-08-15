@@ -7,21 +7,20 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "export": "next build && next export",
+    "export": "yarn build",
     "deploy": "cloudbase hosting deploy ./out -e ozhu-7gwvfhm1b1fc8c1c"
   },
   "dependencies": {
     "@cloudbase/cli": "^2.1.2",
-    "@next/swc-darwin-arm64": "^11.1.2",
     "@react-three/drei": "^9.8.1",
     "@react-three/fiber": "^8.0.16",
     "@react-three/postprocessing": "^2.3.2",
     "detect-touch-device": "^1.1.6",
     "lil-gui": "^0.16.1",
     "lodash": "^4.17.21",
-    "next": "12.1.5",
-    "react": "18.1.0",
-    "react-dom": "18.1.0",
+    "next": "15.5.23",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
     "react-draggable": "^4.4.5",
     "react-markdown": "^8.0.3",
     "react-three-gui": "^0.4.2",
@@ -29,7 +28,7 @@
     "zustand": "^4.0.0-rc.1"
   },
   "devDependencies": {
-    "eslint": "8.14.0",
-    "eslint-config-next": "12.1.5"
+    "eslint": "8.57.1",
+    "eslint-config-next": "15.5.23"
   }
 }
