@@ -3,8 +3,6 @@ import { Canvas, useThree, useFrame } from "@react-three/fiber"
 
 import styles from "../../styles/Scene/Scene.module.css"
 
-import getCellPosition from "./getCellPosition"
-
 import Model from "./Model"
 import GUI from "lil-gui"
 
@@ -25,6 +23,8 @@ const StudioScene = ({ data, router }) => {
   })
 
   useEffect(() => {
+    if (process.env.NODE_ENV === "production") return
+
     const gui = new GUI()
 
     const light = gui.addFolder("Light")
@@ -37,6 +37,10 @@ const StudioScene = ({ data, router }) => {
     // const object = gui.addFolder("Object")
     // object.addColor(params, "objectColor")
     // object.add(params, "edgeWidth", 0, 10, 0.1)
+
+    return () => {
+      gui.destroy()
+    }
   }, [])
 
   return (

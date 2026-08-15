@@ -1,15 +1,12 @@
-import React, { useEffect, useRef } from "react"
+import React, { useRef } from "react"
 import { useGLTF, Edges } from "@react-three/drei"
 import getCellPosition from "./getCellPosition"
 import useNavigationState from "../../state/NavigationState"
-import GUI from "lil-gui"
-import { useFrame } from "@react-three/fiber"
 
 export default function Model({ url, index, router, target, root, params }) {
   const state = useNavigationState()
   const { nodes } = useGLTF(url)
   const ref = useRef()
-  console.log(nodes)
   let meshes = []
   const handlePointerEnter = (e) => {
     e.srcElement.style.cursor = "pointer"
@@ -22,7 +19,6 @@ export default function Model({ url, index, router, target, root, params }) {
     router.push(`${root}/${target.toLowerCase()}`)
   }
   meshes = nodes.Scene.children.map((mesh) => {
-    console.log(mesh)
     return (
       <mesh
         geometry={mesh.geometry}
@@ -43,7 +39,7 @@ export default function Model({ url, index, router, target, root, params }) {
   return (
     <group
       dispose={null}
-      rotation={[Math.PI / 2, 0, -Math.PI / 4]}
+      rotation={[0, -Math.PI / 4, 0]}
       scale={[1.4, 1.4, 1.4]}
       position={[getCellPosition(index).x, 0, getCellPosition(index).z]}
       ref={ref}

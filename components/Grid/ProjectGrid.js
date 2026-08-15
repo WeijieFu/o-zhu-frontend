@@ -13,6 +13,9 @@ const ProjectGrid = ({ data }) => {
   const [defaultPosition, setDefaultPosition] = useState({ x: 0, y: 0 })
   const [spotIndex, setSpotIndex] = useState(0)
   const state = useNavigationState()
+  const images = Array.isArray(data.Images) ? data.Images : []
+  const currentImage = images[currentImageIndex]
+  const currentSpots = Array.isArray(currentImage?.Spot) ? currentImage.Spot : []
 
   const handleInformationClick = () => {
     setIsInformationShown(true)
@@ -26,12 +29,12 @@ const ProjectGrid = ({ data }) => {
     if (currentImageIndex > 0) {
       setCurrentImageIndex(currentImageIndex - 1)
     } else {
-      setCurrentImageIndex(data.Images.length - 1)
+      setCurrentImageIndex(images.length - 1)
     }
   }
 
   const handleRightClick = () => {
-    if (currentImageIndex < data.Images.length - 1) {
+    if (currentImageIndex < images.length - 1) {
       setCurrentImageIndex(currentImageIndex + 1)
     } else {
       setCurrentImageIndex(0)
@@ -120,40 +123,39 @@ const ProjectGrid = ({ data }) => {
             </span>
           </span>
 
-          <div className={`${styles["grid-cell-image-large"]}`}>
-            <span
-              className={styles["grid-cell-image-arrow-left"]}
-              onClick={handleLeftClick}
-            />
-            <div className={`${styles["grid-cell-image-large-wrapper"]}`}>
-              <img
-                src={data.Images[currentImageIndex].Image}
-                alt={data.Images[currentImageIndex].Name}
+          {currentImage && (
+            <div className={`${styles["grid-cell-image-large"]}`}>
+              <span
+                className={styles["grid-cell-image-arrow-left"]}
+                onClick={handleLeftClick}
               />
-              {data.Images[currentImageIndex].Spot.map((value, index) => {
-                return (
-                  <span
-                    className={styles["grid-cell-image-spot"]}
-                    style={{
-                      left: `${value.x * 100}%`,
-                      top: `${value.y * 100}%`,
-                    }}
-                    onClick={(e) => {
-                      handleSpotClick(e, index)
-                    }}
-                    key={index}
-                  >
-                    {index + 1}
-                  </span>
-                )
-              })}
-            </div>
+              <div className={`${styles["grid-cell-image-large-wrapper"]}`}>
+                <img src={currentImage.Image} alt={currentImage.Name} />
+                {currentSpots.map((value, index) => {
+                  return (
+                    <span
+                      className={styles["grid-cell-image-spot"]}
+                      style={{
+                        left: `${value.x * 100}%`,
+                        top: `${value.y * 100}%`,
+                      }}
+                      onClick={(e) => {
+                        handleSpotClick(e, index)
+                      }}
+                      key={index}
+                    >
+                      {index + 1}
+                    </span>
+                  )
+                })}
+              </div>
 
-            <span
-              className={styles["grid-cell-image-arrow-right"]}
-              onClick={handleRightClick}
-            />
-          </div>
+              <span
+                className={styles["grid-cell-image-arrow-right"]}
+                onClick={handleRightClick}
+              />
+            </div>
+          )}
         </>
       )}
 
@@ -189,7 +191,7 @@ const ProjectGrid = ({ data }) => {
       {isSpotShown && (
         <Spot
           defaultPosition={defaultPosition}
-          data={data.Images[currentImageIndex].Spot[spotIndex]}
+          data={currentSpots[spotIndex]}
           index={spotIndex}
           setIsSpotShown={setIsSpotShown}
         />

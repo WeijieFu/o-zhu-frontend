@@ -1,10 +1,9 @@
-import React, { forwardRef, Suspense, useEffect, useRef, useState } from "react"
+import React, { Suspense, useEffect, useRef, useState } from "react"
 import { Canvas, useThree, useFrame } from "@react-three/fiber"
 
 import styles from "../../styles/Scene/Scene.module.css"
 
 import Model from "./Model"
-
 import GUI from "lil-gui"
 
 const position = [0, 10, 10]
@@ -24,6 +23,8 @@ const ProjectScene = ({ data, router, category }) => {
   })
 
   useEffect(() => {
+    if (process.env.NODE_ENV === "production") return
+
     const gui = new GUI()
 
     const light = gui.addFolder("Light")
@@ -36,6 +37,10 @@ const ProjectScene = ({ data, router, category }) => {
     // const object = gui.addFolder("Object")
     // object.addColor(params, "objectColor")
     // object.add(params, "edgeWidth", 0, 10, 0.1)
+
+    return () => {
+      gui.destroy()
+    }
   }, [])
 
   return (
