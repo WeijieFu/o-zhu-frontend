@@ -4,45 +4,25 @@ import { Canvas, useThree, useFrame } from "@react-three/fiber"
 import styles from "../../styles/Scene/Scene.module.css"
 
 import Model from "./Model"
-import GUI from "lil-gui"
 
-const position = [0, 10, 10]
+const position = [0, 10, 10 * Math.sqrt(2)]
 const zoom = 1
-const top = 8
-const bottom = -8
-const left = -11
+const top = 7.75
+const bottom = -7.75
 const right = 11
+const left = -11
 
 const StudioScene = ({ data, router }) => {
   const [params, setParams] = useState({
     directionalLightIntensity: 1.5,
     ambientLightIntensity: 0.5,
-    shadowOpacity: 0.5,
+    shadowOpacity: 1,
     objectColor: "#ffffff",
     edgeWidth: 1,
   })
-
-  useEffect(() => {
-    if (process.env.NODE_ENV === "production") return
-
-    const gui = new GUI()
-
-    const light = gui.addFolder("Light")
-    light.add(params, "directionalLightIntensity", 0, 10, 0.1)
-    light.add(params, "ambientLightIntensity", 0, 3, 0.1)
-
-    const shadow = gui.addFolder("Shadow")
-    shadow.add(params, "shadowOpacity", 0, 1, 0.05)
-
-    // const object = gui.addFolder("Object")
-    // object.addColor(params, "objectColor")
-    // object.add(params, "edgeWidth", 0, 10, 0.1)
-
-    return () => {
-      gui.destroy()
-    }
-  }, [])
-
+  // const grid = useGridState()
+  // const left = grid.column * -1
+  // const right = grid.column
   return (
     <div className={styles["canvas"]}>
       <Canvas
@@ -61,8 +41,7 @@ const StudioScene = ({ data, router }) => {
         }}
         flat
       >
-        {/* <gridHelper /> */}
-        <color attach="background" args={["lightgrey"]} />
+        {/* <color attach="background" args={["lightgrey"]} /> */}
         <ambientLight intensity={0.5} />
         {/* <pointLight
           position={[10, 10, 10]}
@@ -83,11 +62,13 @@ const StudioScene = ({ data, router }) => {
               <Model
                 url={value.Model}
                 index={index}
+                length={data.length}
                 key={index}
                 router={router}
                 target={value.Location}
                 root="/about/studio"
                 params={params}
+                scroll={0}
               />
             )
           })}
@@ -99,6 +80,9 @@ const StudioScene = ({ data, router }) => {
 }
 
 function GroundPlage() {
+  // const grid = useGridState()
+  // const left = grid.column * -1
+  // const right = grid.column
   const { camera } = useThree()
   useEffect(() => {
     window.addEventListener("resize", resizeCamera)
@@ -107,7 +91,6 @@ function GroundPlage() {
     }
   }, [])
   const resizeCamera = () => {
-    console.log("resize")
     camera.top = top
     camera.bottom = bottom
     camera.left = left

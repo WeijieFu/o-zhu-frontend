@@ -1,12 +1,13 @@
 .container{
     width: 25rem;
+
     /* max-height: 60vh; */
 
-    z-index: 20;
+    z-index: 200;
     cursor: grab;
 
     background-color:#fff;
-    border: 1px solid #000;
+    border: var(--container-border);
     border-radius: 1rem;
     padding: 2rem;
    
@@ -40,4 +41,21 @@
     justify-content: center;
 
     cursor: pointer;
+}
+
+
+@media only screen and (max-width: 750px) {
+
+    .button{
+        position: relative;
+        width: 5rem;
+        height: 5rem;
+        border-radius: 5rem;
+        position: fixed;
+        top: unset;
+        /* right: calc((var(--cell-width) - 5rem)/2); */
+        right: 2.5rem;
+        bottom: calc((var(--cell-height) - 5rem)/2);
+        z-index: 100;
+    }
 }

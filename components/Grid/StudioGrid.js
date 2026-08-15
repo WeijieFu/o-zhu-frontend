@@ -1,17 +1,19 @@
 import React, { useEffect, useState, useRef } from "react"
 import styles from "../../styles/Grid/Grid.module.css"
-import Link from "next/link"
-import getStudio from "../../api/getStudio"
+
 import { useRouter } from "next/router"
 
 import { count, blinkTimes, interval } from "./GridSetting"
+
 import StudioScene from "../Scene/StudioScene"
+import MobileStudioScene from "../Scene/MobileStudioScene"
 import useNavigationState from "../../state/NavigationState"
+import useGridState from "../../state/GridState"
 
 const StudioGrid = ({ data }) => {
   const router = useRouter()
   const state = useNavigationState()
-
+  const grid = useGridState()
   const [cells, setCells] = useState([])
 
   // const [data, setData] = useState([])
@@ -50,13 +52,13 @@ const StudioGrid = ({ data }) => {
         // console.log(data[0].Model.data.attributes.url)
       }
     }, interval)
-  }, [data])
+  }, [data, grid.layout])
 
   return (
     <>
       <div className={styles["grid-container"]}>
         <div className={styles["grid-title"]}>
-          {state.currentLanguage == "cn" ? "O筑设计" : "OFFICE ZHU"}
+          {state.currentLanguage == "cn" ? "〇筑设计" : "OFFICE ZHU"}
         </div>
         {cells.map((item, index) => {
           return (
@@ -70,7 +72,14 @@ const StudioGrid = ({ data }) => {
           )
         })}
       </div>
-      {data && <StudioScene data={data} router={router} />}
+      {data && (
+        <>
+          {grid.layout == "web" && <StudioScene data={data} router={router} />}
+          {grid.layout == "mobile" && (
+            <MobileStudioScene data={data} router={router} />
+          )}
+        </>
+      )}
     </>
   )
 }

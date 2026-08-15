@@ -5,13 +5,13 @@ import ReactMarkdown from "react-markdown"
 
 import CloseButton from "../Button/CloseButton"
 import Draggable from "react-draggable"
-
+import { useRouter } from "next/router"
 import useNavigationState from "../../state/NavigationState"
 
 const LocationGrid = ({ currentLocation }) => {
   const [isInformationShown, setIsInformationShown] = useState(false)
   const state = useNavigationState()
-
+  const router = useRouter()
   const handleInformationClick = (e) => {
     setIsInformationShown(true)
   }
@@ -20,17 +20,21 @@ const LocationGrid = ({ currentLocation }) => {
     setIsInformationShown(false)
   }
 
+  const handleBack = () => {
+    router.back()
+  }
+
   return (
     <div className={styles["grid-container"]}>
       <div className={styles["grid-title"]}>
-        {state.currentLanguage == "cn" ? "O筑设计" : "OFFICE ZHU"}
+        {state.currentLanguage == "cn" ? "〇筑设计" : "OFFICE ZHU"}
       </div>
 
       <span
         className={`${styles["grid-cell"]} ${styles["grid-cell-location"]}`}
       >
         <span className={styles["grid-cell-label"]}>
-          <div>{state.currentLanguage == "cn" ? "地点:" : "Location"}</div>
+          <div>{state.currentLanguage == "cn" ? "地点:" : "Location:"}</div>
           <div>
             {state.currentLanguage == "cn"
               ? currentLocation.LocationCN
@@ -41,7 +45,7 @@ const LocationGrid = ({ currentLocation }) => {
 
       <span className={`${styles["grid-cell"]} ${styles["grid-cell-email"]}`}>
         <span className={styles["grid-cell-label"]}>
-          <div>{state.currentLanguage == "cn" ? "邮箱" : "Email"}</div>
+          <div>{state.currentLanguage == "cn" ? "邮箱" : "Email:"}</div>
           <div className={styles["grid-cell-link"]}>
             <a href={`mailto:${currentLocation.Email}`}>
               {currentLocation.Email}
@@ -51,7 +55,11 @@ const LocationGrid = ({ currentLocation }) => {
       </span>
 
       <span className={`${styles["grid-cell-image-large"]}`}>
-        <img src={currentLocation.Image} alt={currentLocation.Location} />
+        <span />
+        <div className={`${styles["grid-cell-image-large-wrapper"]}`}>
+          <img src={currentLocation.Image} alt={currentLocation.Location} />
+        </div>
+        <span />
       </span>
       {!isInformationShown && (
         <span
@@ -81,6 +89,10 @@ const LocationGrid = ({ currentLocation }) => {
           </div>
         </Draggable>
       )}
+
+      <div className={styles["grid-back"]} onClick={handleBack}>
+        {state.currentLanguage == "cn" ? "退回" : "Back"}
+      </div>
     </div>
   )
 }

@@ -3,30 +3,34 @@ import _ from "lodash"
 
 import styles from "../../styles/Grid/Grid.module.css"
 
-import getTeam from "../../api/getTeam"
 import PersonDescription from "../About/PersonDescription"
 import useNavigationState from "../../state/NavigationState"
 import generateRandom from "./generateRandom"
 
-import { row, column, count, blinkTimes, interval } from "./GridSetting"
+// import { row, column, count, blinkTimes, interval } from "./GridSetting"
+import useGridState from "../../state/GridState"
 
-const TeamGrid = ({ data }) => {
+const TeamGrid = ({
+  data,
+  isPersonDescriptionShown,
+  setIsPersonDescriptionShown,
+}) => {
   const state = useNavigationState()
+  const grid = useGridState()
+  const count = grid.row * grid.column
+  const row = grid.row
+  const column = grid.column
+  const blinkTimes = grid.blinkTimes
+  const interval = grid.interval
+
   const [cells, setCells] = useState([])
 
   // const [data, setData] = useState([])
   const [personDescriptionData, setPersonDescriptionData] = useState([])
-  const [isPersonDescriptionShown, setIsPersonDescriptionShown] = useState(
-    false
-  )
+
   const [defaultPosition, setDefaultPosition] = useState({ x: 0, y: 0 })
 
   useEffect(() => {
-    // async function fetchAPI() {
-    //   const data = await getTeam()
-    //   setData(data)
-    // }
-    // fetchAPI()
     state.setCurrentCategory("about")
     state.setCurrentPage("team")
     state.setCurrentSorting("random")
@@ -45,11 +49,12 @@ const TeamGrid = ({ data }) => {
       i++
       if (data && i > blinkTimes) {
         clearInterval(blickInterval)
+
         const finalCell = sortByRandom(count, row, column, data.length)
         setCells(finalCell)
       }
     }, interval)
-  }, [data])
+  }, [data, grid.layout])
   //HANDLE SORTING METHOD CHANGE
   useEffect(() => {
     if (state.currentSorting == "random") {
@@ -57,7 +62,7 @@ const TeamGrid = ({ data }) => {
       setCells(finalCell)
     }
     if (state.currentSorting == "name") {
-      const finalCell = sortByName()
+      const finalCell = sortByName(count, row, column, data.length)
       setCells(finalCell)
     }
   }, [state.currentSorting])
@@ -69,7 +74,8 @@ const TeamGrid = ({ data }) => {
   }
   //SORTING METHODS
   const sortByRandom = (count, row, column, length) => {
-    const randomArray = generateRandom(count, row, column, length)
+    const pagesCount = 1
+    const randomArray = generateRandom(pagesCount, count, row, column, length)
     const finalCell = Array(count)
     finalCell.fill({ name: "0", nameCN: "0" })
     randomArray.forEach((value, index) => {
@@ -80,11 +86,12 @@ const TeamGrid = ({ data }) => {
         index: index,
       }
     })
-
+    // console.log(column)
+    // console.log(finalCell)
     return finalCell
   }
 
-  const sortByName = () => {
+  const sortByName = (count, row, column, length) => {
     const filteredCell = cells.filter((cell) => cell.name !== "0")
     const sortedCell = []
     if (state.currentLanguage == "en") {
@@ -98,7 +105,7 @@ const TeamGrid = ({ data }) => {
     const finalCell = Array(count)
     finalCell.fill({ name: "0", nameCN: "0" })
     sortedCell.forEach((value, index) => {
-      finalCell[index] = {
+      finalCell[index + Math.floor(index / (column - 1))] = {
         name: value.name,
         nameCN: value.nameCN,
         image: value.image,
@@ -122,10 +129,9 @@ const TeamGrid = ({ data }) => {
           />
         </span>
       )}
-
       <div className={styles["grid-container"]}>
         <div className={styles["grid-title"]}>
-          {state.currentLanguage == "cn" ? "O筑设计" : "OFFICE ZHU"}
+          {state.currentLanguage == "cn" ? "〇筑设计" : "OFFICE ZHU"}
         </div>
         {cells.map((item, index) => {
           return (

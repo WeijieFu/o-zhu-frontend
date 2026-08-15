@@ -6,6 +6,7 @@ import Draggable from "react-draggable"
 import Spot from "../Project/Spot"
 import useNavigationState from "../../state/NavigationState"
 
+import { useRouter } from "next/router"
 const ProjectGrid = ({ data }) => {
   const [isInformationShown, setIsInformationShown] = useState(false)
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
@@ -17,11 +18,13 @@ const ProjectGrid = ({ data }) => {
   const currentImage = images[currentImageIndex]
   const currentSpots = Array.isArray(currentImage?.Spot) ? currentImage.Spot : []
 
+  const router = useRouter()
   const handleInformationClick = () => {
     setIsInformationShown(true)
   }
 
   const handleClose = () => {
+    // console.log("df")
     setIsInformationShown(false)
   }
 
@@ -52,10 +55,14 @@ const ProjectGrid = ({ data }) => {
     setDefaultPosition({ x: e.clientX, y: e.clientY })
   }
 
+  const handleBack = () => {
+    router.back()
+  }
+
   return (
     <div className={styles["grid-container"]}>
       <div className={styles["grid-title"]}>
-        {state.currentLanguage == "cn" ? "O筑设计" : "OFFICE ZHU"}
+        {state.currentLanguage == "cn" ? "〇筑设计" : "OFFICE ZHU"}
       </div>
       {data.Date && (
         <>
@@ -72,7 +79,7 @@ const ProjectGrid = ({ data }) => {
 
           <span className={`${styles["grid-cell"]} `}>
             <span className={styles["grid-cell-label"]}>
-              <div>{state.currentLanguage == "cn" ? "合作:" : "Client:"}</div>
+              <div>{state.currentLanguage == "cn" ? "客户:" : "Client:"}</div>
               <div>
                 {state.currentLanguage == "cn" ? data.ClientCN : data.Client}
               </div>
@@ -90,16 +97,10 @@ const ProjectGrid = ({ data }) => {
 
           <span className={`${styles["grid-cell"]} `}>
             <span className={styles["grid-cell-label"]}>
+              <div>{state.currentLanguage == "cn" ? "面积:" : "Area:"}</div>
               <div>
-                {state.currentLanguage == "cn" ? (
-                  "面积:"
-                ) : (
-                  <>
-                    M<sup>2</sup>:
-                  </>
-                )}
+                {data.Area} M<sup>2</sup>:
               </div>
-              <div>{data.Area}</div>
             </span>
           </span>
 
@@ -122,7 +123,6 @@ const ProjectGrid = ({ data }) => {
               </div>
             </span>
           </span>
-
           {currentImage && (
             <div className={`${styles["grid-cell-image-large"]}`}>
               <span
@@ -180,7 +180,11 @@ const ProjectGrid = ({ data }) => {
                 }
               />
 
-              <div className={styles["grid-info-close"]} onClick={handleClose}>
+              <div
+                className={styles["grid-info-close"]}
+                onClick={handleClose}
+                onTouchStart={handleClose}
+              >
                 <CloseButton />
               </div>
             </div>
@@ -196,6 +200,10 @@ const ProjectGrid = ({ data }) => {
           setIsSpotShown={setIsSpotShown}
         />
       )}
+
+      <div className={styles["grid-back"]} onClick={handleBack}>
+        {state.currentLanguage == "cn" ? "退回" : "Back"}
+      </div>
     </div>
   )
 }

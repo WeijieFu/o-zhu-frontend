@@ -4,47 +4,44 @@ import { Canvas, useThree, useFrame } from "@react-three/fiber"
 import styles from "../../styles/Scene/Scene.module.css"
 
 import Model from "./Model"
-import GUI from "lil-gui"
 
-const position = [0, 10, 10]
+const position = [0, 10, 10 * Math.sqrt(2)]
 const zoom = 1
-const top = 8
-const bottom = -8
+const top = 7.75
+const bottom = -7.75
 const left = -11
 const right = 11
 
-const ProjectScene = ({ data, router, category }) => {
+const ProjectScene = ({
+  data,
+  router,
+  category,
+  handleScroll,
+  scroll,
+  handleTouchStart,
+  handleTouchEnd,
+  handleTouchMove,
+}) => {
   const [params, setParams] = useState({
-    directionalLightIntensity: 1.5,
-    ambientLightIntensity: 0.5,
-    shadowOpacity: 0.5,
+    directionalLightIntensity: 2,
+    ambientLightIntensity: 0.1,
+    shadowOpacity: 1,
     objectColor: "#ffffff",
     edgeWidth: 1,
   })
 
-  useEffect(() => {
-    if (process.env.NODE_ENV === "production") return
-
-    const gui = new GUI()
-
-    const light = gui.addFolder("Light")
-    light.add(params, "directionalLightIntensity", 0, 10, 0.1)
-    light.add(params, "ambientLightIntensity", 0, 3, 0.1)
-
-    const shadow = gui.addFolder("Shadow")
-    shadow.add(params, "shadowOpacity", 0, 1, 0.05)
-
-    // const object = gui.addFolder("Object")
-    // object.addColor(params, "objectColor")
-    // object.add(params, "edgeWidth", 0, 10, 0.1)
-
-    return () => {
-      gui.destroy()
-    }
-  }, [])
+  // useEffect(() => {
+  //   console.log(scroll)
+  // }, [])
 
   return (
-    <div className={styles["canvas"]}>
+    <div
+      className={styles["canvas"]}
+      onWheel={handleScroll}
+      onTouchStart={handleTouchStart}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={handleTouchEnd}
+    >
       <Canvas
         onCreated={(state) => {
           state.camera.top = top
@@ -71,11 +68,13 @@ const ProjectScene = ({ data, router, category }) => {
                 <Model
                   url={value.Model}
                   index={value.index}
+                  length={data.length}
                   key={index}
                   router={router}
                   target={value._id}
-                  root={category}
+                  root={"/project"}
                   params={params}
+                  scroll={-scroll / (window.innerHeight / 7.75)}
                 />
               )
             }
@@ -87,11 +86,11 @@ const ProjectScene = ({ data, router, category }) => {
   )
 }
 
-const GroundPlage = (props) => {
+const GroundPlage = ({ params }) => {
   const { camera } = useThree()
   const shadowMaterial = useRef()
   useFrame(() => {
-    shadowMaterial.current.opacity = props.params.shadowOpacity
+    shadowMaterial.current.opacity = params.shadowOpacity
   })
   useEffect(() => {
     window.addEventListener("resize", resizeCamera)
@@ -112,7 +111,7 @@ const GroundPlage = (props) => {
       <shadowMaterial
         attach="material"
         transparent
-        opacity={props.params.shadowOpacity}
+        opacity={params.shadowOpacity}
         ref={shadowMaterial}
       />
     </mesh>
@@ -124,23 +123,28 @@ const Light = (props) => {
   const ambientLight = useRef()
   useFrame((state) => {
     directionalLight.current.position.set(
-      20 * state.pointer.x,
+      30 * state.pointer.x,
       40,
-      -20 * state.pointer.y
+      -30 * state.pointer.y
     )
-    directionalLight.current.intensity = props.params.directionalLightIntensity
-    ambientLight.current.intensity = props.params.ambientLightIntensity
+    // directionalLight.current.intensity = props.params.directionalLightIntensity
+    // ambientLight.current.intensity = props.params.ambientLightIntensity
+    directionalLight.current.shadow.bias = -0.0005
   })
   return (
     <>
-      <ambientLight intensity={0.5} ref={ambientLight} />
+      <ambientLight
+        intensity={props.params.ambientLightIntensity}
+        ref={ambientLight}
+      />
       <directionalLight
         castShadow
-        position={[0, 5, 5]}
+        position={[0, 10, 10]}
         intensity={props.params.directionalLightIntensity}
         shadow-mapSize-width={4096}
         shadow-mapSize-height={4096}
-        shadow-camera-far={200}
+        shadow-camera-far={100}
+        shadow-camera-near={0}
         shadow-camera-left={-15}
         shadow-camera-right={15}
         shadow-camera-top={15}

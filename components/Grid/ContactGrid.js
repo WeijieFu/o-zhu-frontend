@@ -6,18 +6,14 @@ import getContact from "../../api/getContact"
 import { count, blinkTimes, interval } from "./GridSetting"
 
 import useNavigationState from "../../state/NavigationState"
-
+import useGridState from "../../state/GridState"
 const ContactGrid = ({ data }) => {
   const [cells, setCells] = useState([])
-  // const [data, setData] = useState([])
+  const grid = useGridState()
   const state = useNavigationState()
   // useEffect(() => {
-  //   async function fetchAPI() {
-  //     const data = await getContact()
-  //     setData(data)
-  //   }
-  //   fetchAPI()
-  // }, [])
+  //   console.log(grid.column)
+  // }, [grid.column])
 
   useEffect(() => {
     let i = 0
@@ -36,7 +32,7 @@ const ContactGrid = ({ data }) => {
 
         let finalCell = Array.from({ length: count }, (_, index) => {
           return {
-            type: data[index] ? data[index].Type : "0",
+            type: data[index] ? `${data[index].Type}:` : "0",
             value: data[index] ? data[index].Value : "",
             url: data[index] ? data[index].URL : "",
           }
@@ -44,12 +40,12 @@ const ContactGrid = ({ data }) => {
         setCells(finalCell)
       }
     }, interval)
-  }, [data])
+  }, [data, grid.layout])
 
   return (
     <div className={styles["grid-container"]}>
       <div className={styles["grid-title"]}>
-        {state.currentLanguage == "cn" ? "O筑设计" : "OFFICE ZHU"}
+        {state.currentLanguage == "cn" ? "〇筑设计" : "OFFICE ZHU"}
       </div>
 
       {cells.map((item, index) => {

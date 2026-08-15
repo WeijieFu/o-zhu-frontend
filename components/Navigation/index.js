@@ -4,10 +4,13 @@ import styles from "../../styles/Navigation/Navigation.module.css"
 import Link from "next/link"
 import useNavigationState from "../../state/NavigationState"
 
-const Navigation = () => {
+const Navigation = ({ isProjectPage }) => {
   const state = useNavigationState()
 
   const handleMenuToggle = () => {
+    if (state.isMenuOpen) {
+      closeMenu()
+    }
     state.setIsMenuOpen(!state.isMenuOpen)
   }
   const handleProjectsMenuToggle = () => {
@@ -70,15 +73,7 @@ const Navigation = () => {
  */
   const closeMenu = () => {
     // MAIN
-    state.setIsMenuOpen(false)
-    //SECONDARY
-    state.setIsAboutMenuOpen(false)
-    state.setIsProjectsMenuOpen(false)
-    state.setIsAPMenuOpen(false)
-    //TERIARY
-    state.setIsTeamSortingMenuOpen(false)
-    state.setIsAPSortingMenuOpen(false)
-    state.setIsProjectsSortingMenuOpen(false)
+    state.closeAll()
   }
   const handleAwardClick = () => {
     state.setCurrentCategory("award & press")
@@ -137,7 +132,6 @@ const Navigation = () => {
   }
 
   const handleResearchPublicationClick = () => {
-    console.log(state.currentPage)
     state.setCurrentCategory("projects")
     state.setCurrentPage("research & publication")
     state.setCurrentSorting("random")
@@ -222,7 +216,6 @@ const Navigation = () => {
       return state.currentLanguage == "cn" ? "城市规划" : "Urban Design"
     }
     if (state.currentPage == "research & publication") {
-      console.log(state.currentPage)
       return state.currentLanguage == "cn"
         ? "学术研究 & 出版"
         : "Research & Publication"
@@ -251,47 +244,71 @@ const Navigation = () => {
       return state.currentLanguage == "cn" ? "地点" : "Location"
     }
   }
+
   return (
-    <div className={styles.container}>
+    <div
+      className={styles.container}
+      style={isProjectPage ? { outline: "unset" } : {}}
+    >
       <div
         className={`${styles["menu-button-icon"]} ${styles["menu-button-main"]}`}
         onClick={handleMenuToggle}
       >
-        <span>{state.isMenuOpen ? "-" : "+"}</span>
+        <span className={styles["menu-text"]}>
+          {state.isMenuOpen ? "-" : "+"}
+        </span>
       </div>
       <div
         className={`${styles["menu-button-text"]} ${
           state.currentCategory ? "" : styles["menu-button-hidden"]
         } ${styles["menu-button-primary"]}`}
+        style={state.isMenuOpen ? { borderWidth: `${0}px` } : {}}
         onClick={handleMenuToggle}
       >
-        <span>{currentCategory()}</span>
+        <span className={styles["menu-text"]}>{currentCategory()}</span>
+        <span className={styles["menu-text"]}>+</span>
       </div>
       <div
         className={`${styles["menu-button-text"]} ${
           state.currentPage ? "" : styles["menu-button-hidden"]
         } ${styles["menu-button-secondary"]}`}
+        style={
+          state.isProjectsMenuOpen ||
+          state.isAPMenuOpen ||
+          state.isAboutMenuOpen
+            ? { borderWidth: `${0}px` }
+            : {}
+        }
         onClick={handleSubMenuToggle}
       >
-        <span>{currentPage()}</span>
+        <span className={styles["menu-text"]}>{currentPage()}</span>
+        <span className={styles["menu-text"]}>+</span>
       </div>
       <div
         className={`${styles["menu-button-text"]} ${
           state.currentSorting ? "" : styles["menu-button-hidden"]
         } ${styles["menu-button-tertiary"]}`}
         onClick={handleSortingMenuToggle}
+        style={
+          state.isTeamSortingMenuOpen ||
+          state.isAPSortingMenuOpen ||
+          state.isProjectsSortingMenuOpen
+            ? { borderWidth: `${0}px` }
+            : {}
+        }
       >
-        <span>{currentSorting()}</span>
+        <span className={styles["menu-text"]}>{currentSorting()}</span>
+        <span className={styles["menu-text"]}>+</span>
       </div>
       <div
         className={`${styles["menu-button-icon"]} ${styles["menu-button-language"]}`}
         onClick={handleLanguageToggle}
       >
-        <span>{state.currentLanguage == "cn" ? "EN" : "中文"}</span>
+        <span className={styles["menu-text"]}>
+          {state.currentLanguage == "cn" ? "EN" : "中文"}
+        </span>
       </div>
-
       {/* MAIN MENU */}
-
       <div
         className={`${styles["menu-wrapper"]} ${
           state.isMenuOpen ? "" : styles["menu-wrapper-hidden"]
@@ -308,7 +325,6 @@ const Navigation = () => {
 
         <div className={styles["menu-item"]} onClick={handleAboutMenuToggle}>
           <span className={styles["menu-item-title"]}>
-            {" "}
             {state.currentLanguage == "cn" ? "关于" : "About"}
           </span>
           <span className={styles["menu-item-toggle"]}>
@@ -416,7 +432,6 @@ const Navigation = () => {
           </div>
         </Link>
       </div>
-
       {/* AP MENU */}
       <div
         className={`${styles["menu-wrapper"]} ${
@@ -466,7 +481,6 @@ const Navigation = () => {
           </span>
         </div>
       </div>
-
       {/* AWARD AND PRESS SORTING MENU */}
       <div
         className={`${styles["menu-wrapper"]} ${
@@ -495,7 +509,6 @@ const Navigation = () => {
           </span>
         </div>
       </div>
-
       {/* PROJECTS SORTING MENU */}
       <div
         className={`${styles["menu-wrapper"]} ${
